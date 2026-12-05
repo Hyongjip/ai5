@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai5 · 오늘의 집중 타이머</title>
+<style>
+  :root { --bg:#f5f6fb; --card:#fff; --text:#1c2033; --sub:#666d85; --accent:#5b5bd6; --line:#e4e6f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#11131c; --card:#1a1d2a; --text:#eef0f8; --sub:#9aa1b9; --accent:#8b8bf0; --line:#2b2f42; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,"Malgun Gothic",sans-serif;
+         min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px 16px; }
+  main { width:100%; max-width:420px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 22px; text-align:center; }
+  h1 { font-size:1.35rem; }
+  p { color:var(--sub); margin-top:6px; font-size:.92rem; }
+  #time { font-size:4.2rem; font-weight:700; font-variant-numeric:tabular-nums; margin:22px 0 14px; }
+  progress { width:100%; height:8px; accent-color:var(--accent); }
+  .row { display:flex; gap:8px; margin-top:14px; }
+  button { flex:1; padding:12px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); font:inherit; cursor:pointer; }
+  button.primary, button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  footer { color:var(--sub); font-size:.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘의 집중 타이머</h1>
+  <p id="status">시간을 고르고 시작을 눌러 주세요.</p>
+  <div id="time">25:00</div>
+  <progress id="bar" max="1" value="0" aria-label="진행률"></progress>
+  <div class="row">
+    <button data-min="25" aria-pressed="true">집중 25분</button>
+    <button data-min="5" aria-pressed="false">휴식 5분</button>
+    <button data-min="15" aria-pressed="false">휴식 15분</button>
+  </div>
+  <div class="row">
+    <button id="start" class="primary">시작</button>
+    <button id="reset">초기화</button>
+  </div>
+</main>
+<footer>ai5 · GitHub Pages</footer>
+<script>
+  const $ = id => document.getElementById(id);
+  const modes = document.querySelectorAll('[data-min]');
+  let total = 25 * 60, left = total, timer = null, end = 0;
+
+  function render() {
+    const t = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    $('time').textContent = t;
+    $('bar').value = 1 - left / total;
+    document.title = t + ' · ai5';
+  }
+  function stop(label, message) {
+    clearInterval(timer); timer = null;
+    $('start').textContent = label;
+    $('status').textContent = message;
+  }
+  function tick() {
+    left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    render();
+    if (left === 0) stop('다시 시작', '완료했습니다. 수고하셨어요!');
+  }
+  $('start').onclick = () => {
+    if (timer) { tick(); if (timer) stop('계속', '일시 정지'); return; }
+    if (left === 0) left = total;
+    end = Date.now() + left * 1000;
+    timer = setInterval(tick, 250);
+    $('start').textContent = '일시 정지';
+    $('status').textContent = '진행 중';
+    render();
+  };
+  function reset() { left = total; stop('시작', '시간을 고르고 시작을 눌러 주세요.'); render(); }
+  $('reset').onclick = reset;
+  modes.forEach(b => b.onclick = () => {
+    modes.forEach(x => x.setAttribute('aria-pressed', x === b));
+    total = b.dataset.min * 60; reset();
+  });
+</script>
+</body>
+</html>
