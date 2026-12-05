@@ -3,78 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai5 · 오늘의 집중 타이머</title>
+<title>ai5 커피</title>
 <style>
-  :root { --bg:#f5f6fb; --card:#fff; --text:#1c2033; --sub:#666d85; --accent:#5b5bd6; --line:#e4e6f0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#11131c; --card:#1a1d2a; --text:#eef0f8; --sub:#9aa1b9; --accent:#8b8bf0; --line:#2b2f42; }
-  }
+  :root { --bg:#faf6f1; --card:#fff; --text:#2b1d14; --sub:#7a6a5e; --accent:#8a5a36; --line:#eadfd3; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font-family:system-ui,"Malgun Gothic",sans-serif;
-         min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px 16px; }
-  main { width:100%; max-width:420px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px 22px; text-align:center; }
-  h1 { font-size:1.35rem; }
-  p { color:var(--sub); margin-top:6px; font-size:.92rem; }
-  #time { font-size:4.2rem; font-weight:700; font-variant-numeric:tabular-nums; margin:22px 0 14px; }
-  progress { width:100%; height:8px; accent-color:var(--accent); }
-  .row { display:flex; gap:8px; margin-top:14px; }
-  button { flex:1; padding:12px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text); font:inherit; cursor:pointer; }
-  button.primary, button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
-  footer { color:var(--sub); font-size:.8rem; }
+  html { scroll-behavior:smooth; scroll-padding-top:64px; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,"Malgun Gothic",sans-serif; line-height:1.6; word-break:keep-all; }
+  nav { position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; justify-content:space-between; padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  nav a { color:var(--text); text-decoration:none; }
+  nav ul { display:flex; gap:18px; list-style:none; font-size:.95rem; }
+  .hero { min-height:60vh; display:grid; place-content:center; text-align:center; color:#fff; padding:40px 20px; background:linear-gradient(#0008,#0008),url(images/hero.jpg) center/cover; }
+  .hero h1 { font-size:clamp(1.8rem,5vw,3rem); }
+  section { max-width:1040px; margin:0 auto; padding:56px 20px; }
+  h2 { text-align:center; margin-bottom:22px; }
+  .filters { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+  button { padding:8px 18px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }
+  .card[hidden] { display:none; }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+  .body { padding:16px; display:flex; flex-direction:column; flex:1; gap:4px; }
+  small { color:var(--sub); }
+  .body p { font-size:.9rem; flex:1; }
+  strong { color:var(--accent); }
+  .text { text-align:center; }
+  footer { border-top:1px solid var(--line); padding:24px 20px; color:var(--sub); font-size:.78rem; overflow-wrap:anywhere; }
+  footer a { color:inherit; }
+  footer ul { padding-left:18px; }
 </style>
 </head>
 <body>
+<nav>
+  <a href="#home"><b>☕ ai5 커피</b></a>
+  <ul><li><a href="#about">소개</a></li><li><a href="#menu">메뉴</a></li><li><a href="#visit">이용 안내</a></li></ul>
+</nav>
+<header class="hero" id="home">
+  <h1>천천히 내린 하루의 한 잔</h1>
+  <div>에스프레소부터 아이스 커피까지, 취향에 맞는 커피를 만나 보세요.</div>
+</header>
 <main>
-  <h1>오늘의 집중 타이머</h1>
-  <p id="status">시간을 고르고 시작을 눌러 주세요.</p>
-  <div id="time">25:00</div>
-  <progress id="bar" max="1" value="0" aria-label="진행률"></progress>
-  <div class="row">
-    <button data-min="25" aria-pressed="true">집중 25분</button>
-    <button data-min="5" aria-pressed="false">휴식 5분</button>
-    <button data-min="15" aria-pressed="false">휴식 15분</button>
-  </div>
-  <div class="row">
-    <button id="start" class="primary">시작</button>
-    <button id="reset">초기화</button>
-  </div>
+  <section id="about" class="text">
+    <h2>소개</h2>
+    <p>ai5 커피는 신선한 원두와 정성스러운 추출을 지향하는 가상의 카페입니다.<br>가격과 안내 정보는 예시입니다.</p>
+  </section>
+  <section id="menu">
+    <h2>커피 메뉴</h2>
+    <div class="filters">
+      <button data-filter="all" aria-pressed="true">전체</button>
+      <button data-filter="espresso" aria-pressed="false">에스프레소</button>
+      <button data-filter="milk" aria-pressed="false">밀크 커피</button>
+      <button data-filter="cold" aria-pressed="false">아이스</button>
+    </div>
+    <div class="grid">
+      <article class="card" data-cat="espresso">
+        <img src="images/espresso.jpg" alt="에스프레소" loading="lazy">
+        <div class="body"><h3>에스프레소</h3><small>Espresso</small><p>곱게 간 원두를 고압으로 짧게 추출한, 진하고 묵직한 커피의 기본.</p><strong>3,500원</strong></div>
+      </article>
+      <article class="card" data-cat="espresso">
+        <img src="images/americano.jpg" alt="아메리카노" loading="lazy">
+        <div class="body"><h3>아메리카노</h3><small>Americano</small><p>에스프레소에 물을 더해 깔끔하고 부담 없이 즐기는 한 잔.</p><strong>4,000원</strong></div>
+      </article>
+      <article class="card" data-cat="milk">
+        <img src="images/latte.jpg" alt="카페 라테" loading="lazy">
+        <div class="body"><h3>카페 라테</h3><small>Caffè Latte</small><p>에스프레소와 부드러운 스팀 밀크가 어우러진 고소한 맛.</p><strong>4,800원</strong></div>
+      </article>
+      <article class="card" data-cat="milk">
+        <img src="images/cappuccino.jpg" alt="카푸치노" loading="lazy">
+        <div class="body"><h3>카푸치노</h3><small>Cappuccino</small><p>풍성한 우유 거품과 진한 에스프레소의 균형.</p><strong>4,800원</strong></div>
+      </article>
+      <article class="card" data-cat="milk">
+        <img src="images/flatwhite.jpg" alt="플랫 화이트" loading="lazy">
+        <div class="body"><h3>플랫 화이트</h3><small>Flat White</small><p>얇고 고운 거품으로 커피 향을 또렷하게 살렸습니다.</p><strong>5,000원</strong></div>
+      </article>
+      <article class="card" data-cat="milk">
+        <img src="images/macchiato.jpg" alt="라테 마키아토" loading="lazy">
+        <div class="body"><h3>라테 마키아토</h3><small>Latte Macchiato</small><p>우유 위에 에스프레소를 부어 층을 낸 부드러운 커피.</p><strong>5,200원</strong></div>
+      </article>
+      <article class="card" data-cat="milk">
+        <img src="images/mocha.jpg" alt="카페 모카" loading="lazy">
+        <div class="body"><h3>카페 모카</h3><small>Caffè Mocha</small><p>초콜릿과 에스프레소, 우유가 만나는 달콤한 한 잔.</p><strong>5,300원</strong></div>
+      </article>
+      <article class="card" data-cat="cold">
+        <img src="images/coldbrew.jpg" alt="아이스 커피" loading="lazy">
+        <div class="body"><h3>아이스 커피</h3><small>Iced Coffee</small><p>얼음과 함께 시원하게 즐기는 여름의 커피.</p><strong>4,500원</strong></div>
+      </article>
+    </div>
+  </section>
+  <section id="visit" class="text">
+    <h2>이용 안내</h2>
+    <p>평일 08:00 – 21:00 · 주말 10:00 – 22:00<br>모든 음료는 디카페인으로 변경할 수 있습니다.</p>
+  </section>
 </main>
-<footer>ai5 · GitHub Pages</footer>
+<footer>
+  <p>사진 출처 (Wikimedia Commons, 화면에 맞게 크기 조정·잘림)</p>
+  <ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg">Barista prepares espresso at coffee shop.jpg</a> — Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto.jpg">Gray espresso cup with amaretto.jpg</a> — Friedrich Haag, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:A_cup_of_Americano_in_Lano_Coffee_(Palembang,_SS).jpg">A cup of Americano in Lano Coffee (Palembang, SS).jpg</a> — Firzafp, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Caffe_Latte_cup.jpg">Caffe Latte cup.jpg</a> — Maksym Kozlenko, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Coffee_(197330221).jpeg">Coffee (197330221).jpeg</a> — H R Photography, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Mocha_coffee.jpg">Mocha coffee.jpg</a> — Ernst Vikne, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg">Flat white coffee with pretty feather pattern.jpg</a> — GeorgeMichaelFarewell, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Iced_coffee_(Eiskaffee).jpg">Iced coffee (Eiskaffee).jpg</a> — Anke Klitzing, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Latte_macchiato_with_coffee_beans.jpg">Latte macchiato with coffee beans.jpg</a> — א (Aleph), <a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a></li>
+  </ul>
+</footer>
 <script>
-  const $ = id => document.getElementById(id);
-  const modes = document.querySelectorAll('[data-min]');
-  let total = 25 * 60, left = total, timer = null, end = 0;
-
-  function render() {
-    const t = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
-    $('time').textContent = t;
-    $('bar').value = 1 - left / total;
-    document.title = t + ' · ai5';
-  }
-  function stop(label, message) {
-    clearInterval(timer); timer = null;
-    $('start').textContent = label;
-    $('status').textContent = message;
-  }
-  function tick() {
-    left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    render();
-    if (left === 0) stop('다시 시작', '완료했습니다. 수고하셨어요!');
-  }
-  $('start').onclick = () => {
-    if (timer) { tick(); if (timer) stop('계속', '일시 정지'); return; }
-    if (left === 0) left = total;
-    end = Date.now() + left * 1000;
-    timer = setInterval(tick, 250);
-    $('start').textContent = '일시 정지';
-    $('status').textContent = '진행 중';
-    render();
-  };
-  function reset() { left = total; stop('시작', '시간을 고르고 시작을 눌러 주세요.'); render(); }
-  $('reset').onclick = reset;
-  modes.forEach(b => b.onclick = () => {
-    modes.forEach(x => x.setAttribute('aria-pressed', x === b));
-    total = b.dataset.min * 60; reset();
+  const buttons = document.querySelectorAll('[data-filter]');
+  buttons.forEach(b => b.onclick = () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.filter;
+    document.querySelectorAll('.card').forEach(c => c.hidden = f !== 'all' && c.dataset.cat !== f);
   });
 </script>
 </body>
